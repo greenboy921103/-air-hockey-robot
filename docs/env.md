@@ -17,3 +17,5 @@
 ## 프로젝트 실행 기록
 
 Windows 가상환경에서 Python 3.12.14와 pytest 9.1.1로 경기 판정 테스트 5건을 통과했다. MuJoCo 뷰어에서 경기장 장면을 열어 확인했다. 위 표의 패키지 버전은 교안 지정값이며 각 설치 버전의 대조는 후속 확인 항목이다.
+
+2026-12-07 6일차 로컬 검증에서는 Windows 프로젝트 가상환경(`agentic_SW\.venv`)의 MuJoCo 4.0.1로 `models/air_hockey_v1.xml`을 뷰어에서 열고 `scripts/check_reach.py`를 실행했다.

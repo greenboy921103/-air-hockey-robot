@@ -16,8 +16,8 @@ from dataclasses import dataclass
 class Scoreboard:
     player_score: int = 0
     robot_score: int = 0
-    rally_active: bool = True
-    next_server: str | None = None
+    rally_active: bool = False
+    next_server: str | None = "player"
 
     def observe_goals(
         self, *, in_player_goal: bool, in_robot_goal: bool
@@ -39,8 +39,16 @@ class Scoreboard:
         if self.winner is not None:
             self.next_server = None
         
+    def restart_stalled_rally(self, side: str) -> bool:
+        """끼임이 확인된 진영에 점수 변화 없이 재개 권한을 준다."""
+        if not self.rally_active or self.winner is not None or side not in ("player", "robot"):
+            return False
+        self.rally_active = False
+        self.next_server = side
+        return True
+
     def serve(self, side: str) -> bool:
-        """실점한 쪽의 서브를 받아들이면 새 랠리를 시작한다."""
+        """지정된 쪽의 서브를 받아들이면 새 랠리를 시작한다."""
         if self.winner is not None or self.rally_active or side != self.next_server:
             return False
 

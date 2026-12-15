@@ -4,7 +4,8 @@ from src.judge import Scoreboard
 
 def test_puck_trailing_edge_touching_goal_line():
     # 퍽이 골문 정중앙에서 좌표가 커지는 방향으로 이동한다.
-    # 골라인은 100mm, 퍽 중심은 110mm, 반지름은 10mm다.
+    # 경계 판정용 축소 예시. 오른쪽 골라인과 퍽 중심의 x좌표는 각각 100, 110 mm다.
+    # 반지름 10 mm를 빼면 퍽의 왼쪽 끝이 정확히 x=100 mm에 닿는다.
     crossed = has_fully_crossed_goal_line(
         center_mm=110,
         radius_mm=10,
@@ -12,9 +13,12 @@ def test_puck_trailing_edge_touching_goal_line():
     )
 
     assert crossed is False
-    
+
+
 def test_same_goal_counts_once_across_two_frames():
-    board = Scoreboard(player_score=1, robot_score=1, rally_active=True, next_server=None)
+    board = Scoreboard(
+        player_score=1, robot_score=1, rally_active=True, next_server=None
+    )
 
     # 첫 프레임. 퍽 전체가 로봇 골문으로 들어갔다.
     board.observe_goals(in_player_goal=False, in_robot_goal=True)
@@ -23,7 +27,8 @@ def test_same_goal_counts_once_across_two_frames():
     # 다음 프레임. 서브 전이고, 같은 퍽이 아직 같은 골문에 있다.
     board.observe_goals(in_player_goal=False, in_robot_goal=True)
     assert (board.player_score, board.robot_score) == (2, 1)
-    
+
+
 def test_puck_trailing_edge_past_goal_line():
     # 오른쪽 골문으로 들어가는 상황이다. x좌표는 오른쪽으로 갈수록 커진다.
     # 골라인의 위치는 x=100mm, 퍽 중심의 위치는 x=111mm다.
@@ -36,8 +41,11 @@ def test_puck_trailing_edge_past_goal_line():
 
     assert crossed is True
 
+
 def test_conceding_side_serves_and_next_rally_can_score():
-    board = Scoreboard(player_score=1, robot_score=1, rally_active=True, next_server=None)
+    board = Scoreboard(
+        player_score=1, robot_score=1, rally_active=True, next_server=None
+    )
 
     # 사람이 득점한다. 실점한 로봇에게 서브권이 간다.
     board.observe_goals(in_player_goal=False, in_robot_goal=True)
@@ -58,9 +66,12 @@ def test_conceding_side_serves_and_next_rally_can_score():
     board.observe_goals(in_player_goal=True, in_robot_goal=False)
     assert (board.player_score, board.robot_score) == (2, 2)
     assert board.next_server == "player"
-    
+
+
 def test_third_point_ends_game_and_blocks_further_play():
-    board = Scoreboard(player_score=2, robot_score=2, rally_active=True, next_server=None)
+    board = Scoreboard(
+        player_score=2, robot_score=2, rally_active=True, next_server=None
+    )
 
     # 사람이 결승점을 넣는다.
     board.observe_goals(in_player_goal=False, in_robot_goal=True)
@@ -89,7 +100,9 @@ def test_first_serve_belongs_to_player():
 
 def test_stalled_rally_restarts_on_stalled_side_without_point():
     for side, other in [("player", "robot"), ("robot", "player")]:
-        board = Scoreboard(player_score=1, robot_score=1, rally_active=True, next_server=None)
+        board = Scoreboard(
+            player_score=1, robot_score=1, rally_active=True, next_server=None
+        )
         assert board.restart_stalled_rally(side) is True
         assert board.restart_stalled_rally(other) is False
         board.observe_goals(in_player_goal=True, in_robot_goal=False)
@@ -99,8 +112,14 @@ def test_stalled_rally_restarts_on_stalled_side_without_point():
 
 
 def test_final_point_prevents_stalled_rally_restart():
-    board = Scoreboard(player_score=2, robot_score=2, rally_active=True, next_server=None)
+    board = Scoreboard(
+        player_score=2, robot_score=2, rally_active=True, next_server=None
+    )
     board.observe_goals(in_player_goal=True, in_robot_goal=False)
     assert board.restart_stalled_rally("player") is False
     assert board.next_server is None
     assert board.winner == "robot"
+    assert (board.player_score, board.robot_score) == (2, 3)
+    assert board.serve("player") is False
+    board.observe_goals(in_player_goal=False, in_robot_goal=True)
+    assert (board.player_score, board.robot_score) == (2, 3)

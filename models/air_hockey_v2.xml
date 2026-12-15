@@ -1,0 +1,96 @@
+<mujoco model="air_hockey_v2">
+  <compiler angle="degree"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <default>
+    <geom friction="0.04 0.001 0.0001"/>
+    <default class="frame">
+      <geom type="box" rgba=".29 .39 .48 1" contype="0" conaffinity="0" mass="0"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light specular="0 0 0" pos="0 0 1.5" dir="0 0 -1"/>
+    <camera name="top" pos="0 0 0.82"
+            xyaxes="1 0 0  0 1 0" fovy="48"/>
+
+    <!-- MuJoCo에서 box의 size는 각 방향 전체 길이의 절반이다. -->
+    <geom name="table" type="box" pos="0 0 -0.016"
+          size="0.60 0.30 0.015" rgba="0.78 0.87 0.90 1"/>
+
+    <!-- 중앙선과 골라인 표시는 충돌하지 않는다. -->
+    <geom name="center_line" type="box" pos="0 0 0"
+          size="0.002 0.30 0.0003" rgba="0.28 0.45 0.53 1"
+          contype="0" conaffinity="0"/>
+    <geom name="player_goal_line" type="box" pos="-0.60 0 0"
+          size="0.001 0.10 0.0003" rgba="0.10 0.38 0.85 1"
+          contype="0" conaffinity="0"/>
+    <geom name="robot_goal_line" type="box" pos="0.60 0 0"
+          size="0.001 0.10 0.0003" rgba="0.95 0.38 0.06 1"
+          contype="0" conaffinity="0"/>
+
+    <!-- 벽의 안쪽 면이 x=±0.60, y=±0.30에 오도록 배치한다. -->
+    <geom name="upper_wall" type="box" pos="0 0.31 0.025"
+          size="0.61 0.01 0.025" rgba="0.19 0.27 0.33 1"/>
+    <geom name="lower_wall" type="box" pos="0 -0.31 0.025"
+          size="0.61 0.01 0.025" rgba="0.19 0.27 0.33 1"/>
+
+    <!-- 양 끝 벽은 두 조각으로 나누어 가운데 골문을 연다. -->
+    <geom name="left_upper" type="box" pos="-0.61 0.20 0.025"
+          size="0.01 0.10 0.025" rgba="0.19 0.27 0.33 1"/>
+    <geom name="left_lower" type="box" pos="-0.61 -0.20 0.025"
+          size="0.01 0.10 0.025" rgba="0.19 0.27 0.33 1"/>
+    <geom name="right_upper" type="box" pos="0.61 0.20 0.025"
+          size="0.01 0.10 0.025" rgba="0.19 0.27 0.33 1"/>
+    <geom name="right_lower" type="box" pos="0.61 -0.20 0.025"
+          size="0.01 0.10 0.025" rgba="0.19 0.27 0.33 1"/>
+
+    <!-- 퍽은 높이가 고정되고 경기장 평면 안에서 이동·회전한다. -->
+    <body name="puck" pos="-0.45 0 0.009">
+      <joint damping="0.001" name="puck_x" type="slide" axis="1 0 0"/>
+      <joint damping="0.001" name="puck_y" type="slide" axis="0 1 0"/>
+      <joint name="puck_spin" type="hinge" axis="0 0 1"/>
+      <geom name="disc" type="cylinder" size="0.020 0.008"
+            mass="0.025" rgba="0.08 0.09 0.11 1"/>
+    </body>
+
+    <!-- slide의 range는 각 패들의 시작 위치로부터 이동 가능한 거리다. -->
+    <body name="player_paddle" pos="-0.52 0 0.018">
+      <joint name="player_x" type="slide" axis="1 0 0"
+             limited="true" range="-0.045 0.485"/>
+      <joint name="player_y" type="slide" axis="0 1 0"
+             limited="true" range="-0.265 0.265"/>
+      <geom type="cylinder" size="0.035 0.017"
+            mass="0.12" rgba="0.12 0.42 0.90 1"/>
+    </body>
+
+    <!-- 레일과 보의 질량은 이동 부품별 등가 질량으로 지정한다. -->
+    <geom class="frame" name="rail_n" pos=".300 .335 .061" size=".300 .012 .009"/>
+    <geom class="frame" name="rail_s" pos=".300 -.335 .061" size=".300 .012 .009"/>
+    <body name="gantry" pos=".52 0 .100">
+      <joint name="robot_x" type="slide" axis="1 0 0" limited="true" range="-.485 .045" damping=".50"/>
+      <geom class="frame" name="beam" size=".034 .350 .012" mass=".80" rgba=".83 .43 .10 1"/>
+      <geom class="frame" name="shoe_n" pos="0 .335 -.021" size=".025 .014 .009"/>
+      <geom class="frame" name="shoe_s" pos="0 -.335 -.021" size=".025 .014 .009"/>
+      <body name="carriage">
+        <joint name="robot_y" type="slide" axis="0 1 0" limited="true" range="-.265 .265" damping=".25"/>
+        <geom class="frame" name="slider" pos="0 0 -.019" size=".026 .025 .007" mass=".18" rgba=".19 .48 .48 1"/>
+        <geom class="frame" name="stem" type="cylinder" pos="0 0 -.0455" size=".009 .0195"/>
+        <body name="robot_paddle" pos="0 0 -.082">
+          <site name="robot_center" pos="0 0 0" size=".003"/>
+          <geom name="mallet" type="cylinder" size=".035 .017" mass=".12" rgba=".96 .40 .08 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="drive_x" joint="robot_x" ctrllimited="true" ctrlrange="-8 8"/>
+    <motor name="drive_y" joint="robot_y" ctrllimited="true" ctrlrange="-2.5 2.5"/>
+  </actuator>
+  <sensor>
+    <jointpos name="encoder_x" joint="robot_x"/>
+    <jointpos name="encoder_y" joint="robot_y"/>
+    <jointvel name="speed_x" joint="robot_x"/>
+    <jointvel name="speed_y" joint="robot_y"/>
+  </sensor>
+</mujoco>

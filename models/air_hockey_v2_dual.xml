@@ -1,0 +1,6 @@
+<mujoco model="air_hockey_v2_dual">
+  <include file="air_hockey_v2.xml"/>
+  <worldbody>
+    <camera name="end" pos="1 0 .82" xyaxes=".82 0 -.8 0 1 0" fovy="48"/>
+  </worldbody>
+</mujoco>

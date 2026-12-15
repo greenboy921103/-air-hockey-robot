@@ -1,0 +1,17 @@
+probe,case,frames,rays_per_scan,any_hit,three_hits,max_zero_frames,min_hits,max_hits
+wall2d,blind,70,1440,70,70,0,24,24
+wall2d,near,55,1440,55,55,0,21,21
+wall2d,moving,44,1440,44,44,0,17,39
+wall2d,pass,74,1440,74,74,0,15,21
+goal2d,blind,70,1440,70,70,0,29,29
+goal2d,near,55,1440,55,55,0,32,32
+goal2d,moving,44,1440,42,41,2,0,50
+goal2d,pass,74,1440,36,30,21,0,29
+top3d_80,blind,70,3600,64,61,6,0,5
+top3d_80,near,55,3600,51,49,4,0,6
+top3d_80,moving,44,3600,41,39,3,0,6
+top3d_80,pass,74,3600,74,74,0,4,8
+top3d_160,blind,70,14400,66,65,4,0,25
+top3d_160,near,55,14400,52,51,3,0,25
+top3d_160,moving,44,14400,41,41,3,0,26
+top3d_160,pass,74,14400,74,74,0,20,26

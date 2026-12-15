@@ -1,0 +1,9 @@
+case,frames,puck_seen,player_seen,player_error_mm,min_pad_x_mm,max_pad_x_mm,max_miss_frames,max_error_mm,max_cmd_mps,max_cmd_mps2,joint_error_mm,contact_s,cross_s,modes
+start,1,1,1,0.2,520.0,520.0,0,1.04,0.0,0.0,0.0,,,defend
+blind,70,59,70,0.2,245.32,520.0,11,2.97,0.954,3.0,0.0,,,defend/track/predict/defend/track
+outage,91,54,91,0.2,396.75,520.0,25,2.68,0.6673,3.0,0.0,0.604,,defend/track/predict/defend/track/predict/defend/track/predict/defend
+pass,74,74,74,0.2,371.58,520.0,0,1.86,0.6451,3.0,0.0,0.576,1.232,defend/track
+P1,81,81,81,0.2,208.09,520.0,0,1.98,0.959,3.0,0.0,1.014,1.346,defend/track
+P2,42,42,42,0.2,211.99,520.0,0,2.19,0.96,3.0,0.0,0.364,0.694,defend/track
+P3,81,81,81,0.2,208.0,520.0,0,2.02,0.959,3.0,0.0,1.014,1.346,defend/track
+serve,66,66,66,0.2,452.63,520.0,0,1.64,0.45,3.0,0.0,0.132,1.098,defend/track

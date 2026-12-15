@@ -1,3 +1,6 @@
+from dataclasses import dataclass
+
+
 def has_fully_crossed_goal_line(
     *, center_mm: float, radius_mm: float, goal_line_mm: float
 ) -> bool:
@@ -9,8 +12,6 @@ def has_fully_crossed_goal_line(
     left_edge_mm = center_mm - radius_mm
     return left_edge_mm > goal_line_mm
 
-from dataclasses import dataclass
-
 
 @dataclass
 class Scoreboard:
@@ -19,9 +20,7 @@ class Scoreboard:
     rally_active: bool = False
     next_server: str | None = "player"
 
-    def observe_goals(
-        self, *, in_player_goal: bool, in_robot_goal: bool
-    ) -> None:
+    def observe_goals(self, *, in_player_goal: bool, in_robot_goal: bool) -> None:
         """한 프레임의 골문 판정 결과를 점수판에 반영한다."""
         if not self.rally_active or self.winner is not None:
             return
@@ -38,10 +37,14 @@ class Scoreboard:
         self.rally_active = False
         if self.winner is not None:
             self.next_server = None
-        
+
     def restart_stalled_rally(self, side: str) -> bool:
         """끼임이 확인된 진영에 점수 변화 없이 재개 권한을 준다."""
-        if not self.rally_active or self.winner is not None or side not in ("player", "robot"):
+        if (
+            not self.rally_active
+            or self.winner is not None
+            or side not in ("player", "robot")
+        ):
             return False
         self.rally_active = False
         self.next_server = side
@@ -55,6 +58,7 @@ class Scoreboard:
         self.next_server = None
         self.rally_active = True
         return True
+
     @property
     def winner(self) -> str | None:
         if self.player_score >= 3:

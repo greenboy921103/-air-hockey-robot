@@ -1,0 +1,4 @@
+case,first_frame,last_frame,samples,start_s,end_s,max_true_distance_from_first_mm,max_rgb_distance_from_first_mm,contact_s,cross_s
+P1,0,60,61,0.0,1.0,0.0,0.0,1.014,1.346
+P3,0,60,61,0.0,1.0,0.0,0.0,1.014,1.346
+blind,0,60,61,0.0,1.0,0.0,3.7526,,

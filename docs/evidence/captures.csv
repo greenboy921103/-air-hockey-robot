@@ -1,0 +1,13 @@
+file,source,case,view,frame_index,sim_s,width_px,height_px,sha256,reference
+docs/images/scene-v0.png,git:536ba29e00569a6c3746b9ba5f47de745112efa6,v0,viewer,,,1280,751,6ba057fb3e4157bb5a94d74c0664b0144c826517b8197362fa2bb016aad31626,docs/scene.md
+docs/images/gantry-v2.png,git:536ba29e00569a6c3746b9ba5f47de745112efa6,blind,external,22,0.366,640,360,b0ced0bd2f9ac5af5e4bb619167283316e6b183bd63bc939c2e56ca9fa46637e,results/gantry/frames.csv
+docs/images/top-v2.png,git:536ba29e00569a6c3746b9ba5f47de745112efa6,start,top,0,0,640,360,c782c8c4d083ea0d190db506c23a20590c0e9cddbacc95cfc56f246cf36ab3c5,results/gantry/frames.csv
+docs/images/blind-v2.png,git:536ba29e00569a6c3746b9ba5f47de745112efa6,blind,top,0|28|52,0|0.466|0.866,640,1080,7093fbc145dfcec4abc61c6488dfa557c000206073d18a7f186d7618919a3e24,results/gantry/frames.csv
+docs/images/pass-v2.png,git:536ba29e00569a6c3746b9ba5f47de745112efa6,pass,top,0|20|32,0|0.334|0.534,640,1080,1f1d7583731efbb5d1dd33f62950c51008539f5e8a2f4d47401c42c5d2101e92,results/gantry/frames.csv
+docs/images/compare-top.png,git:536ba29e00569a6c3746b9ba5f47de745112efa6,dual60/blind,top,28,0.466,640,360,0a97aec2e7f5ff9f63d5a080c9b6ead07f37b502ad3784226be2c9176b1efb1c,results/sensors/dual60-frames.csv
+docs/images/compare-end.png,git:536ba29e00569a6c3746b9ba5f47de745112efa6,dual60/blind,end,28,0.466,640,360,9dfd978a95cad4309ea224dfee1c2c391278e6bf82e4a90a9a58973624746eb1,results/sensors/dual60-frames.csv
+docs/images/high-false.png,git:536ba29e00569a6c3746b9ba5f47de745112efa6,filter960/blind,top,26,0.434,960,540,c3111ca53f4637accb24f50bd9e8fa98e1c7f105b1d7d93ceab33600d318dd01,results/sensors/fill-test.csv
+docs/images/archive/initial-gantry-v2.png,early-light/docs/images/gantry-v2.png,blind,external,22,0.366,640,360,b4bb9e6203d9f7df8f27a866cfffec6e4aa077c51ffb20e5a420f064fe96df3e,results/gantry/initial-light.csv
+docs/images/archive/initial-top-v2.png,early-light/docs/images/top-v2.png,start,top,0,0,640,360,fd386e022de5f1296b46bd295c1b4e2db4c14600ea621d15b3ab2e181c9609d7,results/gantry/initial-light.csv
+docs/images/archive/initial-blind-v2.png,early-light/docs/images/blind-v2.png,blind,top,0|28|52,0|0.466|0.866,640,1080,80832a031ae1d94e49905eb74a3bfa500c32f6b8c31c8beb63d10d9419285848,results/gantry/initial-light.csv
+docs/images/archive/initial-pass-v2.png,early-light/docs/images/pass-v2.png,pass,top,0|20|32,0|0.334|0.534,640,1080,8d81b98b3b92aaeb57d8663ab19bafecaf62fe1bc28d782f46bb277933018c21,results/gantry/initial-light.csv

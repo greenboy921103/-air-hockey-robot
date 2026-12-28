@@ -1,0 +1,7 @@
+﻿case,sensor,returns,hits,goal,hold,locked,decisions,seen,ms
+straight,range,1,1,0,,0,173,,
+straight,rgb,1,1,0,,0,173,173,209.99417684393524
+bank,range,1,2,0,,0,157,,
+bank,rgb,1,1,0,,0,261,219,201.3148304482797
+loft,range,1,2,0,,0,154,,
+loft,rgb,0,1,0,,0,288,199,234.18255405555698

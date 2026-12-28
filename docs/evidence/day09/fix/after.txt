@@ -1,0 +1,19 @@
+test_axis_invalid_feedback (tests.test_day09.Boundaries.test_axis_invalid_feedback) ... ok
+test_menu_during_match (tests.test_day09.Boundaries.test_menu_during_match) ... ok
+test_menu_render (tests.test_day09.Boundaries.test_menu_render) ... ok
+test_nonfinite_position (tests.test_day09.Boundaries.test_nonfinite_position) ... ok
+test_r08_mirror (tests.test_day09.Boundaries.test_r08_mirror) ... ok
+test_s15_attached (tests.test_day09.Boundaries.test_s15_attached) ... ok
+test_s15_separated (tests.test_day09.Boundaries.test_s15_separated) ... ok
+test_s28_conflict (tests.test_day09.Boundaries.test_s28_conflict) ... ok
+test_s30_s32_before_start (tests.test_day09.Boundaries.test_s30_s32_before_start) ... ok
+test_u01_both (tests.test_day09.Boundaries.test_u01_both) ... ok
+test_u05 (tests.test_day09.Boundaries.test_u05) ... ok
+test_u06 (tests.test_day09.Boundaries.test_u06) ... ok
+test_v01_v05_v06 (tests.test_day09.Boundaries.test_v01_v05_v06) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.668s
+
+OK
+pygame-ce 2.5.9 (SDL 2.32.10, Python 3.12.16)

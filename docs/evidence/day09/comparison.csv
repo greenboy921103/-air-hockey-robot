@@ -1,0 +1,40 @@
+﻿comparison,original,replayed,base_rows,new_rows,different_rows,fields,excluded
+archive,AirHockey/evidence/final/current/P1-P4.csv,raw/current/P1-P4.csv,16,16,0,,elapsed_s mean_us
+archive,AirHockey/evidence/final/current/P4_clear.csv,raw/current/P4_clear.csv,4,4,0,,
+archive,AirHockey/evidence/final/current/ramps_verified.csv,raw/current/ramps_verified.csv,54,54,0,,
+archive,AirHockey/evidence/final/current/speed30.csv,raw/current/speed30.csv,30,30,0,,elapsed_s mean_us
+archive,AirHockey/evidence/paired/cross.csv,raw/paired/cross.csv,64,64,0,,
+archive,AirHockey/evidence/paired/handlers.csv,raw/paired/handlers.csv,394,394,0,,
+archive,AirHockey/evidence/paired/paths.csv,raw/paired/paths.csv,2532,2532,0,,
+archive,AirHockey/evidence/paired/shots.csv,raw/paired/shots.csv,576,576,0,,decision_us
+archive,AirHockey/evidence/paired/states.csv,raw/paired/states.csv,67,67,0,,
+archive,AirHockey/evidence/paired/vision/closedloop.csv,raw/paired/vision/closedloop.csv,6,6,0,,ms
+archive,AirHockey/evidence/paired/vision/extra.csv,raw/paired/vision/extra.csv,24,24,0,,ms_median ms_p95
+archive,AirHockey/evidence/paired/vision/fusion.csv,raw/paired/vision/fusion.csv,102,102,0,,ms
+archive,AirHockey/evidence/final/areas.csv,raw/physics/areas.csv,4,4,0,,
+archive,AirHockey/evidence/final/bank/bank.csv,raw/physics/bank/bank.csv,12,12,0,,
+archive,AirHockey/evidence/final/cameras/optics.csv,raw/physics/cameras/optics.csv,28,28,0,,render_detector_ms
+archive,AirHockey/evidence/final/channels_fixed.csv,raw/physics/channels_fixed.csv,126,126,0,,
+archive,AirHockey/evidence/final/corner_verified.csv,raw/physics/corner_verified.csv,128,128,0,,elapsed_s mean_us
+archive,AirHockey/evidence/final/entry_fixed.csv,raw/physics/entry_fixed.csv,240,240,0,,
+archive,AirHockey/evidence/final/extended.csv,raw/physics/extended.csv,26,26,0,,elapsed_s mean_us
+archive,AirHockey/evidence/final/flight.csv,raw/physics/flight.csv,16,16,0,,
+archive,AirHockey/evidence/final/league_verified.csv,raw/physics/league_verified.csv,720,720,0,,elapsed_s mean_us
+archive,AirHockey/evidence/final/lift.csv,raw/physics/lift.csv,42,42,0,,
+archive,AirHockey/evidence/final/sizes.csv,raw/physics/sizes.csv,182,182,0,,
+archive,AirHockey/evidence/final/slopes_fixed.csv,raw/physics/slopes_fixed.csv,54,54,0,,
+archive,AirHockey/evidence/final/stop.csv,raw/physics/stop.csv,24,24,0,,
+archive,AirHockey/evidence/recovery_plus/auto/results.csv,raw/plus/auto/results.csv,72,72,0,,
+archive,AirHockey/evidence/recovery_plus/channels.csv,raw/plus/channels.csv,126,126,0,,
+archive,AirHockey/evidence/recovery_plus/closedloop.csv,raw/plus/closedloop.csv,6,6,0,,ms
+archive,AirHockey/evidence/recovery_plus/endurance_auto.csv,raw/plus/endurance_auto.csv,72,72,0,,elapsed
+archive,AirHockey/evidence/recovery_plus/fusion.csv,raw/plus/fusion.csv,102,102,0,,ms
+archive,AirHockey/evidence/recovery_plus/holdout.csv,raw/plus/holdout.csv,60,60,0,,
+archive,AirHockey/evidence/recovery_plus/limits/results.csv,raw/plus/limits/results.csv,24,24,0,,
+archive,AirHockey/evidence/serve/summary.csv,raw/serve/summary.csv,6,6,6,COUNTDOWN READY STRIKE auto_edge auto_edge_count bridge_mm confirmed_resumes decision_count drag duration emergency_count goal_plane_m hold_count human_contact human_margin_mm last_server last_stop length_mm level manual_repositions peak_cmd_speed physical_rescues player_serves profile rally_number robot_serve_contact safety_locked serve_crossed shape shield slope source state stop_margin_mm strategy style unassisted_finish watch_ticks,
+archive,AirHockey/results.csv,raw/verified/results.csv,30,30,0,,elapsed
+revision,raw/paired/shots.csv,raw/fix/shots.csv,576,576,0,,decision_us
+revision,raw/verified/results.csv,raw/fix/verified/results.csv,30,30,0,,elapsed
+revision,raw/legacy/legacy.csv,raw/fix/legacy.csv,81,81,0,,
+revision,raw/legacy/risks.csv,raw/fix/risks.csv,22,22,0,,
+revision,raw/legacy/slow_search.csv,raw/fix/slow.csv,8,8,0,,

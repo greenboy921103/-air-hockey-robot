@@ -1,10 +1,12 @@
 # 시스템 구조와 소프트웨어 인터페이스
 
-새싹 · 1:1 에어하키 게임로봇 / 9일차 / D06 갱신 · D08 연계 · v1.0 / 2026-12-28
+새싹 · 1:1 에어하키 게임로봇 / 9일차 / D06 갱신 · D08 연계 · v1.1 / 2026-12-28
 
-설계 책임 김용현 · AI 작성 및 대조 지원 · 검토본 · 미제출
+설계 책임 김용현 · AI 작성 및 대조 지원 · 9일차 재검증 개정본
 
-[시험 목록](tests.md) · [상세 계획](wbs.md) · [산출물 목록](register.md)
+[시험 목록](tests.md) · [상세 계획](wbs.md) · [산출물 목록](register.md) · [재검증 보고서](evidence/day09/report.md)
+
+[9일차 초판](https://github.com/greenboy921103/-air-hockey-robot/tree/7540751bcbd3ff676f65a67440f323f0be2ce22a/docs)은 GitHub에 반영됐다. 아래에서 원본은 v1.2, 수정본은 별도 실행본 v1.2-day09를 가리킨다.
 
 ## 1. 한 번의 타격이 경기 결과가 되기까지
 
@@ -85,6 +87,18 @@ flowchart TD
 | 36 보조 관측 |  `src/vision.py` · `Fusion.read(m, d)` | 모델·물리 자료 → 영상 기반 추정 위치(m) 또는 누락 | D14, E05 |
 | 37 색상 실험 |  `src/vision_lab.py` · `ColorFusion.detect(m, d, name, rgb)` | 가상 카메라 영상 자료 → 후보 위치(m) 또는 누락 | D14, E05 |
 
+
+### 수정본의 추가 연결
+
+주 표 37개는 초판 식별자를 유지한다. 다음 변경은 메뉴 입력과 감독 경로에 적용한다. 물리 모델과 경기장 치수, 득점 규칙, 기본 센서, 일반 반구 전략은 유지했다.
+
+| 위치 | 입력과 처리 | 결과와 검증 |
+| --- | --- | --- |
+| play.py · src/lobby.py | `Lobby.event(e, session=None)`에서 F8을 받는다. 경기가 있으면 세션에 전달한다 | 시작 전 잠금 상태는 시작 입력을 무시한다. 기존 경기의 잠금은 보존한다 |
+| src/lobby.py | `Lobby.transition(event)`가 시작 전 stop·clear를 처리한다 | 규칙 번호를 반환하고 전이 이력을 남긴다. F9만으로 시작하지 않는다 |
+| src/rules.py | `finite_feedback(a)`가 qpos·qvel의 모든 원소를 검사한다 | 유한값 여부를 반환한다. 거짓이면 물리 계산 진입과 안전 해제를 차단한다. 외부 센서의 시간 정보는 범위 밖이다 |
+| src/rules.py | `Supervision.review_contact()`가 타격 뒤 연속 접촉 시간을 확인한다 | 활성 SHOT의 S6에서 접촉이 1.10초 이상 지속되면 T15로 S4에 복귀한다. 점수·타격 이력·재시도 횟수를 유지한다 |
+| audit_plus.py · check.py | 메뉴 호출을 계측하고 tests/test_day09.py를 포함한다 | 호출 기록과 부수 효과 검사를 분리한다 |
 
 ## 4. 실행 순서와 수치의 의미
 

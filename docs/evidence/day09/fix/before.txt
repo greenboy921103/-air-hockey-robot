@@ -1,0 +1,82 @@
+test_axis_invalid_feedback (tests.test_day09.Boundaries.test_axis_invalid_feedback) ... WARNING: Nan, Inf or huge value in QVEL at DOF 10. The simulation is unstable. Time = 0.0000.
+
+FAIL
+test_menu_during_match (tests.test_day09.Boundaries.test_menu_during_match) ... ERROR
+test_menu_render (tests.test_day09.Boundaries.test_menu_render) ... FAIL
+test_nonfinite_position (tests.test_day09.Boundaries.test_nonfinite_position) ... WARNING: Nan, Inf or huge value in QPOS at DOF 11. The simulation is unstable. Time = 0.0000.
+
+FAIL
+test_r08_mirror (tests.test_day09.Boundaries.test_r08_mirror) ... ok
+test_s15_attached (tests.test_day09.Boundaries.test_s15_attached) ... ERROR
+test_s15_separated (tests.test_day09.Boundaries.test_s15_separated) ... ERROR
+test_s28_conflict (tests.test_day09.Boundaries.test_s28_conflict) ... ok
+test_s30_s32_before_start (tests.test_day09.Boundaries.test_s30_s32_before_start) ... FAIL
+test_u01_both (tests.test_day09.Boundaries.test_u01_both) ... ok
+test_u05 (tests.test_day09.Boundaries.test_u05) ... ok
+test_u06 (tests.test_day09.Boundaries.test_u06) ... ok
+test_v01_v05_v06 (tests.test_day09.Boundaries.test_v01_v05_v06) ... ok
+
+======================================================================
+ERROR: test_menu_during_match (tests.test_day09.Boundaries.test_menu_during_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "PROJECT/audit/candidate/tests/test_day09.py", line 142, in test_menu_during_match
+    self.assertEqual(l.event(key(pg.K_F8),s),'locked')
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Lobby.event() takes 2 positional arguments but 3 were given
+
+======================================================================
+ERROR: test_s15_attached (tests.test_day09.Boundaries.test_s15_attached)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "PROJECT/audit/candidate/tests/test_day09.py", line 87, in test_s15_attached
+    a.review_contact()
+    ^^^^^^^^^^^^^^^^
+AttributeError: 'Match' object has no attribute 'review_contact'
+
+======================================================================
+ERROR: test_s15_separated (tests.test_day09.Boundaries.test_s15_separated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "PROJECT/audit/candidate/tests/test_day09.py", line 99, in test_s15_separated
+    a.review_contact()
+    ^^^^^^^^^^^^^^^^
+AttributeError: 'Match' object has no attribute 'review_contact'
+
+======================================================================
+FAIL: test_axis_invalid_feedback (tests.test_day09.Boundaries.test_axis_invalid_feedback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "PROJECT/audit/candidate/tests/test_day09.py", line 127, in test_axis_invalid_feedback
+    self.assertTrue(a.emergency)
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_menu_render (tests.test_day09.Boundaries.test_menu_render)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "PROJECT/audit/candidate/tests/test_day09.py", line 152, in test_menu_render
+    self.assertIsNone(l.event(key(pg.K_RETURN)))
+AssertionError: 'play' is not None
+
+======================================================================
+FAIL: test_nonfinite_position (tests.test_day09.Boundaries.test_nonfinite_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "PROJECT/audit/candidate/tests/test_day09.py", line 135, in test_nonfinite_position
+    self.assertTrue(a.emergency)
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_s30_s32_before_start (tests.test_day09.Boundaries.test_s30_s32_before_start)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "PROJECT/audit/candidate/tests/test_day09.py", line 72, in test_s30_s32_before_start
+    self.assertIsNone(l.event(key(pg.K_RETURN)))
+AssertionError: 'play' is not None
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.725s
+
+FAILED (failures=4, errors=3)
+pygame-ce 2.5.9 (SDL 2.32.10, Python 3.12.16)

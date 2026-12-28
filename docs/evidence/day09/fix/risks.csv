@@ -1,0 +1,23 @@
+﻿id,side,event,time,state,fsm,reason,player,robot,manual,started,locked,walls,expected_observed,note
+V01,-1,open_approach,0.17,SHOT,9,,0,0,0,0,1,0,1,
+V05,-1,release_approach,0.17,SHOT,10,,0,0,0,0,0,0,1,frozen_simulation
+V01,-1,open_return,1.394,PUSH,9,,0,1,0,1,1,0,1,
+V05,-1,release_return,1.394,PUSH,10,,0,1,0,1,0,0,1,frozen_simulation
+V02,-1,injected_outside,0.001,SHOT,9,,0,0,0,0,1,1,1,
+V03,-1,exit_pending,0.02,SHOT,11,,0,0,0,0,0,0,1,
+V07,-1,duplicate_capture,0.02,HOLD,1,placement_required,0,0,0,0,0,0,1,first=True repeat=False
+V04,-1,path_denied,0.25,HOLD,10,interlock,0,1,0,0,0,0,1,
+V07,-1,obstruction,1.501,HOLD,1,stalled_goal,0,0,0,0,0,0,1,
+V06,-1,vision_loss,0.25,SHOT,7,,0,0,0,0,0,0,1,
+V06,-1,axis_fault,0.25,SHOT,9,,0,0,0,0,1,0,1,
+V01,1,open_approach,0.17,SHOT,9,,0,0,0,0,1,0,1,
+V05,1,release_approach,0.17,SHOT,10,,0,0,0,0,0,0,1,frozen_simulation
+V01,1,open_return,1.731,PUSH,9,,1,0,0,1,1,0,1,
+V05,1,release_return,1.731,PUSH,10,,1,0,0,1,0,0,1,frozen_simulation
+V02,1,injected_outside,0.001,SHOT,9,,0,0,0,0,1,1,1,
+V03,1,exit_pending,0.02,SHOT,11,,0,0,0,0,0,0,1,
+V07,1,duplicate_capture,0.02,HOLD,1,placement_required,0,0,0,0,0,0,1,first=True repeat=False
+V04,1,path_denied,0.25,HOLD,10,interlock,1,0,0,0,0,0,1,
+V07,1,obstruction,1.501,HOLD,1,stalled_goal,0,0,0,0,0,0,1,
+V06,1,vision_loss,0.25,SHOT,7,,0,0,0,0,0,0,1,
+V06,1,axis_fault,0.25,SHOT,9,,0,0,0,0,1,0,1,

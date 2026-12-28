@@ -1,0 +1,4 @@
+﻿mode,at13,waiting_click,t,state,player,robot,locked,manual
+C,ALIGN,1,18.804,SHOT,1,1,0,0
+B,PUSH,1,18.636,SHOT,1,1,0,0
+A,PUSH,1,18.592,SHOT,1,1,0,0

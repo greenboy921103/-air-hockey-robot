@@ -1,0 +1,17 @@
+﻿shape,side,shield,guard_hit,exit,natural,goal,warning
+rect,-1,False,False,escaped,0,0,0
+rect,-1,True,True,,1,0,0
+rect,1,False,False,escaped,0,0,0
+rect,1,True,True,,1,0,0
+round75,-1,False,False,escaped,0,0,0
+round75,-1,True,True,,1,0,0
+round75,1,False,False,escaped,0,0,0
+round75,1,True,True,,1,0,0
+round,-1,False,False,escaped,0,0,0
+round,-1,True,True,,1,0,0
+round,1,False,False,escaped,0,0,0
+round,1,True,True,,1,0,0
+capsule,-1,False,False,escaped,0,0,0
+capsule,-1,True,True,,1,0,0
+capsule,1,False,False,escaped,0,0,0
+capsule,1,True,True,,1,0,0

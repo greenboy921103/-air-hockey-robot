@@ -1,0 +1,14 @@
+[project]
+name = "sesac-airhockey"
+version = "1.2.10"
+description = "SeSAC human vs robot air hockey, Day 10 module layout"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==2.2.6", "mujoco==4.0.1", "pygame-ce==2.5.9"]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts"]
+testpaths = ["tests"]
+addopts = "-ra"

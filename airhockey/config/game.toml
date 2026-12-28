@@ -1,0 +1,29 @@
+# Frozen Day 9 comparison inputs. Values describe this game, not an approved final size.
+[physics]
+step_s = 0.001
+slope_deg = 3.0
+return_length_mm = 100.0
+bridge_mm = 48
+paddle_damping = 0.18
+
+[corner_radius_m]
+rect = 0.0
+round75 = 0.075
+round = 0.15
+capsule = 0.30
+
+[observation_hz]
+relaxed = 45
+standard = 90
+quick = 120
+
+[robot]
+max_x_mps = 0.42
+max_y_mps = 0.72
+ax_mps2 = 1.60
+ay_mps2 = 2.25
+brake_ratio = 0.86
+margin_m = 0.003
+
+[review]
+continuous_contact_s = 1.10

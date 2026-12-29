@@ -1,45 +1,49 @@
-# 1:1 에어하키 대전 로봇
+# 혼자서도 즐기는 1대1 에어하키 로봇
 
-혼자 온 사람도 대전할 수 있도록 맞은편에서 퍽을 받아치는 평면 2축 패들 로봇을 설계한다. 사람은 마우스로 자기 패들을 조작하고, 로봇은 상단·사선 카메라 영상과 두 축의 측정값으로 움직인다. 목표는 사람이 먼저 서브하고 한쪽이 3점을 얻을 때까지 진행하는 경기다.
+새싹 로봇운용 SW · 김용현 · MuJoCo 4.0.1 · Python 3.12
 
-**새싹 로봇 운용 SW · 김용현 · 교안 1~8일차 설계 및 부분 검증**
+마우스로 파란 패들을 조작해 로봇과 3점 선승 경기를 한다. 퍽 전체가 유효한 골선을 넘어가면 1점이다. 비결승 골에서는 실점한 쪽이 같은 퍽을 회수하고 다음 서브를 준비한다. 양쪽 모두 같은 MuJoCo 경기장에서 움직인다.
 
-[산출물 전체 목록](docs/register.md) · [요구사항별 시험 결과](docs/tests.md) · [실행 환경과 재현 방법](docs/env.md)
+**현재 개발 기준은 10일차 모듈 구현본이다.** 저장소 최상위에서 바로 실행한다. 게임과 시험이 같은 물리 모델을 사용한다. 로봇은 가상 거리 센서로 퍽을 관측하고, 영상 센서는 별도 비교에 사용한다.
 
-![MuJoCo 모델 v2의 로봇 진영과 2축 갠트리](docs/images/gantry-v2.png)
+[일차별 제출물](docs/register.md) · [구조 대응표](docs/structure.md) · [모듈 점검표](docs/review.md) · [개발 기록](docs/dev_log.md) · [이전 설계와 실험](archive/README.md)
 
-## 일차별 제출 자료
+## 바로 실행하기
 
-| 일차 | 설계 질문 | 자료 |
-|---|---|---|
-| 1 | 무엇을 어디까지 만들 것인가? | [차터](docs/charter.md) · [산출물 목록](docs/register.md) |
-| 2 | 혼자 왔을 때 어떤 역할이 비어 있는가? | [문제 정의](docs/problem.md) |
-| 3 | 언제 득점하고 언제 종료하는가? | [요구사항](docs/requirements.md) · [판정](src/judge.py) · [시험](tests/test_judge.py) |
-| 4 | 경기장과 로봇은 어떤 정보를 주고받는가? | [구조·안전](docs/architecture.md) · [장면](docs/scene.md) · [v0](scenes/air_hockey.xml) |
-| 5 | 왜 두 축이 필요한가? | [기능](docs/functions.md) · [개념](docs/concept.md) · [환경](docs/env.md) |
-| 6 | 패들이 퍽 뒤에 닿을 수 있는가? | [기구](docs/mechanism.md) · [v1](models/air_hockey_v1.xml) · [그림](docs/images/reach-v1.png) |
-| 7 | 얼마나 큰 힘이 필요하고, 퍽을 계속 볼 수 있는가? | [구동·전기](docs/drive.md) · [센서와 결과](docs/sensors.md) · [부품 목록](docs/bom.md) · [v2](models/air_hockey_v2.xml) |
-| 8 | 언제 다시 치고, 언제 멈춰야 하는가? | [동작 설계](docs/behavior.md) · [상태도](docs/behavior.png) · [위험성 평가](docs/risk.md) · [작업 계획](docs/plan.md) |
+저장소를 복제하거나 전체 ZIP을 풀고, `pyproject.toml`과 `play.cmd`가 있는 폴더를 VS Code로 연다. Python 3.12와 uv를 사용한다. 처음에는 의존성 설치를 위한 인터넷 연결이 필요하다. Windows에서는 **play.cmd**로 게임을, **check.cmd**로 자동 검사를 시작한다.
 
-## 8일차 동작과 검증 범위
+1. 메뉴에서 상대 성향과 전략을 정하거나 무작위로 선택한다. Enter를 누르고 파란 패들을 클릭한다.
+2. 마우스로 퍽을 친다. 사람이 실점하면 회수와 배치가 끝난 뒤 파란 패들을 다시 클릭한다.
+3. Space는 일시정지, 1·2·3은 화면 전환이다. F8은 잠금이다. 원인을 확인하고 F9로 해제해도 바로 구동하지 않는다. 화면의 재개 안내를 따른다.
 
-사람은 자기 골문에서 직접 퍽을 꺼내 서브를 준비할 수 있다. 로봇 진영에서는 [밀대와 패들을 조합하는 D+](docs/mechanism.md)를 우선 설계로 택했다. 현재 모델에는 반환 장치가 없다. 별도 골문 감지와 회수, 한 경기 완주는 후속 검증 대상이다.
+### 터미널 또는 VS Code
 
-**사고 예방 설계** · [위험성 평가서](docs/risk.md)에는 기록이 있는 문제 4건과 후속 기구를 가정한 예비 평가 6건을 구분했다. 손 끼임, 퍽 비산, 반환 간섭, 정지 후 이동, 축 이상, 회수로 막힘을 다룬다. 예비 등급은 [후속 시험](docs/tests.md#예비-위험의-검증-계획) 결과에 따라 조정한다.
+```powershell
+uv sync --frozen
+uv run --frozen python run.py --shape round --strategy D --damped --shield --menu --record
+```
 
-**R-03 이동 범위 미통과** · [수비 비교 25조건](docs/evidence/recovery.csv) 중 벽 반사 11조건에서 5건의 경계 초과가 관측됐다. 수비 방식과 제동 여유는 아직 결정하지 않았다. 정상 반구 직전에도 퍽이 1초 동안 정지한 사례가 있어 정지 시간만으로 경기를 재개하지 않는다.
+자동 검사는 다음 두 명령으로 실행한다. 두 번째 명령은 9일차 자동 경기 0번의 입력을 재생한다. 비교를 위해 R150·전략 A·상황 적응·표준을 사용한다. 기본 플레이의 초기 전략은 D다.
 
-[실험과 선택 근거](docs/experiments.md) · [시험 화면 12개](docs/captures.md) · [개발 기록](docs/dev_log.md) · [선행연구](docs/literature.md)
+```powershell
+uv run --frozen python -m pytest -q
+uv run --frozen python run.py --auto
+```
 
-## 7일차 센서 비교와 최종 모델
+자동 경기는 runs/auto-로 시작하는 새 폴더에 summary.json과 경기별 로그를 쓴다. 직접 플레이 기록은 runs/play 아래에 작성한다. 자동 경기와 실제 사용자 기록은 따로 평가한다. 생성된 기록, 가상환경과 캐시는 제출본에서 제외했다.
 
-[센서 비교 시험](docs/sensor-comparison.md) · [두 카메라 모델](models/air_hockey_v2_dual.xml) · [11개 구성 비교표](results/sensors/comparison.csv) · [선정 모델 재검사](scripts/check_selected.py)
+## 설계에서 구현까지
 
-가로대가 움직이는 세 장면에서 상단 단독은 퍽을 145/169장, 보정한 두 카메라는 169/169장에서 찾았다. 다음 설계에는 상단·사선 각 1대(640 × 360, 60 fps)와 축 센서 2개를 사용한다. 상단 한 대 모델은 비교와 재현용으로 보존한다.
+| 찾는 내용 | 확인 위치 |
+| --- | --- |
+| 사람이 서브하고 로봇이 반구하는 과정 | [시작 코드](run.py) · [입력과 실행](src/airhockey/run.py) · [상태 전이](src/airhockey/decision/fsm.py) |
+| 로봇의 판단과 이동 한계 | [설정](config/game.toml) · [전략](src/airhockey/decision/opponent.py) · [제동](src/airhockey/control/axis.py) |
+| 10일차 제출물 | [구조](docs/structure.md) · [명세](docs/spec/) · [시험](tests/) · [모듈](src/airhockey/) · [개발 이력](docs/dev_log.md) |
+| 9일차 설계와 재검증 근거 | [구조서](archive/day01-09/docs/software.md) · [시험 목록](archive/day01-09/docs/tests.md) · [재검증 보고서](archive/day01-09/docs/evidence/day09/report.md) |
+| 1～8일차의 문제 정의와 모델 개발 과정 | [당시 소개](archive/day01-09/README.md) · [실험과 판단 근거](archive/day01-09/docs/experiments.md) |
 
-## 확인한 범위
+## 10일차에 확인한 것
 
-- 점수판과 오른쪽 골라인 판정 단위 시험 8건을 통과했다. 정지 퍽 세 위치에서 각 1회 반구했고, 직선으로 접근하는 퍽과 로봇 서브도 중앙선을 넘었다.
-- 상단 단독에서 입력을 끊은 시험에서는 수비로 전환한 뒤 다시 추적했다. 패들은 퍽에 닿았지만 1.5초 내에 상대 진영으로 보내지 못했다. [8개 장면 결과](results/gantry/summary.csv)에서 접촉과 통과 시각을 따로 확인할 수 있다.
-- 두 카메라 중 상단만 200 ms 끊으면 반구했고, 두 입력을 함께 끊으면 실패했다. 선정 구성의 직선 9회는 모두 반구했다.
-- 사람의 마우스 조작, 양쪽 골문 감지, 자동 회수와 경기 완주는 후속 구현·통합 검증 항목이다. [작업 계획](docs/plan.md)은 교안 9일차까지 설계를 우선한다.
+물리 모델과 제어 규칙을 유지하며 여섯 층으로 재배치했다. 기존 판에서 양쪽 골 신호 충돌만 남기던 signals.csv에 정상 득점과 재검토로 확정된 득점도 기록한다. 동일한 자동 경기에서 점수와 물리 궤적은 유지됐다. 정상 득점이 재개까지 이어지는지 볼 때는 signals.csv, transitions.csv와 events.csv를 함께 읽는다.
+
+실제 사람이 끝까지 경기한 증거와 기존 멈춤 신고 두 건의 원인은 별도 검토 대상으로 남아 있다. 실물 로봇 제어용으로 검증한 프로그램은 아니다.

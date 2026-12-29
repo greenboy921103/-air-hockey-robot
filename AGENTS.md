@@ -1,6 +1,6 @@
 # 새싹 에어하키 모듈 작업 지침
 
-이 폴더의 사람 대 로봇 MuJoCo 프로젝트에서만 사용한다. [구조 대응표](docs/structure.md), [개발 기록](docs/dev_log.md), [9일차 기준](https://github.com/greenboy921103/-air-hockey-robot/tree/3877c67014bc8f75eabaa51443f50922a3b9d741/docs)을 먼저 읽는다. 새로 합의된 사항을 우선한다.
+이 저장소의 사람 대 로봇 MuJoCo 프로젝트에서만 사용한다. 현재 실행·시험 기준은 최상위 폴더다. [산출물 목록](docs/register.md)에서 현재 자료와 이전 자료를 구분한다. archive/day01-09는 이전 제출 시점의 기록이다. 이후 개발에는 최상위의 src, config, tests, docs를 사용한다. [구조 대응표](docs/structure.md), [개발 기록](docs/dev_log.md), [9일차 기준](https://github.com/greenboy921103/-air-hockey-robot/tree/3877c67014bc8f75eabaa51443f50922a3b9d741/docs)을 먼저 읽는다. 새로 합의된 사항을 우선한다.
 
 - 요구사항 번호와 재현 조건을 정하고 테스트 → 명세 → 검토 → 구현 → 같은 테스트 → 기록 순서로 진행한다. 통과를 위해 원래 분모나 기대값을 바꾸지 않는다.
 - 감지, 판단, 행동, 안전, 기록, 연결 층은 src/airhockey 아래에 둔다. 단위·전이·통합·시스템 시험을 구분한다. 실행 중 설정은 config/game.toml에, 독립적인 판정 기준은 설계와 시험에 둔다.

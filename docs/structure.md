@@ -2,7 +2,9 @@
 
 새싹 · 에어하키 게임로봇 · 김용현 · 2026-12-29
 
-[실행 안내](../README.md) · [명세와 코드 대조](review.md) · [개발 기록](dev_log.md)
+[실행 안내](../README.md) · [산출물 목록](register.md) · [명세와 코드 대조](review.md) · [개발 기록](dev_log.md)
+
+모든 경로는 저장소 최상위 기준이다. `src/airhockey/`는 실행 패키지, `archive/day01-09/`는 [기존 프로젝트 기록](../archive/README.md)이다.
 
 ## 1. 한 번의 타격이 기록되기까지
 
